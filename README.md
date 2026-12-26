@@ -41,6 +41,10 @@ wasmer-js run coremark.wasm
 
 # Wasmer-JS (V8 interpreter)
 node --wasm-interpret-all $(which wasmer-js) run coremark.wasm
+
+# WasmVM (Tier-2 Kova JIT / Tier-1 ARM64 JIT)
+wasmvm run --wasi --backend native --tier 2 coremark.wasm
+wasmvm run --wasi --backend native --tier 1 coremark.wasm
 ```
 
 With no arguments the benchmark picks its own iteration count, aiming for a run
